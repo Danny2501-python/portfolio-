@@ -1,15 +1,1 @@
-// script.js (optional for extra interactivity, like smooth scrolling)
-document.addEventListener("DOMContentLoaded", () => {
-    const navbarLinks = document.querySelectorAll('.navbar ul li a');
-    navbarLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const targetSection = document.querySelector(link.getAttribute('href'));
-            window.scrollTo({
-                top: targetSection.offsetTop - 20,
-                behavior: 'smooth'
-            });
-        });
-    });
-});
-
+document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.querySelectorAll('[data-category]').forEach(card=>card.hidden=button.dataset.filter!=='All'&&card.dataset.category!==button.dataset.filter)}));if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.tilt').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*9)+'deg) rotateY('+(x*9)+'deg) translateY(-3px)'});card.addEventListener('pointerleave',()=>card.style.transform='')})}fetch('https://api.github.com/users/Danny2501-python').then(r=>{if(!r.ok)throw Error('API unavailable');return r.json()}).then(d=>{document.querySelector('#githubstats').textContent=d.public_repos+' public repositories · '+d.followers+' followers · '+d.following+' following'}).catch(()=>document.querySelector('#githubstats').textContent='Live statistics unavailable. See the GitHub profile for current activity.');

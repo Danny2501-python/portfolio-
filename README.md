@@ -1,6 +1,9 @@
 # Data Analytics Portfolio Website
 
-![A 3D browser window displaying a data portfolio](assets/project-cover.webp)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/project-cover-motion.webp">
+  <img src="assets/project-cover.webp" alt="A 3D browser window displaying a data portfolio">
+</picture>
 
 A static portfolio presenting Vuong Duc Thang's projects, data architecture, technical skills and professional experience. The project gallery can be filtered by subject.
 
